@@ -50,6 +50,10 @@ for blob, name in {
 s = re.sub(r'<img src="/assets/(watering-can|scout|star-map)\.webp"', r'<img loading="lazy" decoding="async" src="/assets/\1.webp"', s)
 rep('<script src="./support.js"></script>', '<script src="/support.js"></script>')
 
+# launch lead: portrait instead of the placeholder figure
+rep('<svg aria-hidden="true" width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="56" fill="#17143A" opacity=".1"/><circle cx="56" cy="44" r="19" fill="#17143A"/><path d="M20 100c4-22 18-32 36-32s32 10 36 32a56 56 0 0 1-72 0Z" fill="#17143A"/></svg>',
+    '<img loading="lazy" decoding="async" src="/assets/launch-lead.webp" alt="Portrait of your launch lead" width="136" height="136" style="display:block;width:136px;height:136px;border-radius:50%;object-fit:cover;position:relative">')
+
 # ---------- head ----------
 TITLE = "Moongarden: launch service for family apps and games"
 DESC = "We plan, make, test and measure the launch of your family app or game. One team, a fixed price per step, and you make the calls."
